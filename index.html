@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Section: Background, title, and cat -->
+    <div class="landing">
+        <!-- Big romantic title -->
+        <h1 class="title">Happy Valentine’s Day, My Love ❤️</h1>
+        
+        <!-- Cute animated cat (SVG with blinking eye and floating heart) -->
+        <div class="cat-container">
+            <svg class="cat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cat body -->
+                <ellipse cx="50" cy="60" rx="25" ry="20" fill="#FFB6C1" />
+                <!-- Cat head -->
+                <circle cx="50" cy="40" r="20" fill="#FFB6C1" />
+                <!-- Ears -->
+                <polygon points="35,30 40,20 45,30" fill="#FFB6C1" />
+                <polygon points="55,30 60,20 65,30" fill="#FFB6C1" />
+                <!-- Eyes -->
+                <circle cx="45" cy="38" r="3" fill="#000" />
+                <circle cx="55" cy="38" r="3" fill="#000" class="blink" />
+                <!-- Nose -->
+                <polygon points="50,42 48,45 52,45" fill="#FF69B4" />
+                <!-- Mouth -->
+                <path d="M 48 46 Q 50 48 52 46" stroke="#FF69B4" stroke-width="1" fill="none" />
+                <!-- Whiskers -->
+                <line x1="30" y1="40" x2="40" y2="42" stroke="#000" stroke-width="1" />
+                <line x1="30" y1="44" x2="40" y2="44" stroke="#000" stroke-width="1" />
+                <line x1="60" y1="42" x2="70" y2="40" stroke="#000" stroke-width="1" />
+                <line x1="60" y1="44" x2="70" y2="44" stroke="#000" stroke-width="1" />
+            </svg>
+            <!-- Floating heart near the cat -->
+            <div class="floating-heart">💖</div>
+        </div>
+    </div>
+    
+    <!-- Interactive Love Letter Section: Envelope and letter -->
+    <div class="letter-section">
+        <!-- Closed envelope with seal -->
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+            <div class="seal">💌</div> <!-- Heart seal emoji -->
+        </div>
+        
+        <!-- Button to open the letter -->
+        <button class="open-button" id="openButton">Open My Love Letter 💌</button>
+        
+        <!-- Love letter (initially hidden, revealed on open) -->
+        <div class="letter" id="letter">
+            <p class="letter-text">
+                My love, every day with you feels like a gentle sunrise, warming my heart in ways I never knew possible. Your laughter is my favorite melody, and your kindness wraps around me like a soft blanket on a chilly evening. I cherish the little moments—the way you smile when you're lost in thought, the warmth of your hand in mine, and how you make even the ordinary feel extraordinary. You've shown me what true love is: patient, tender, and unwavering. I'm so grateful for you, for us, and for the future we're building together. Happy Valentine's Day, my forever love. I adore you more than words can say.
+            </p>
+        </div>
+        
+        <!-- Extra interaction button (appears after letter opens) -->
+        <button class="love-button" id="loveButton" style="display: none;">Click if you love me too 💕</button>
+        
+        <!-- Hidden audio element for background music (plays on second button click) -->
+        <audio id="loveSong" src="love_song.mp3" preload="auto"></audio>
+    </div>
+    
+    <!-- Container for floating petals animation (background) -->
+    <div class="petals-container" id="petalsContainer"></div>
+    
+    <!-- Container for floating hearts on interactions -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Link to external JavaScript file for interactivity -->
+    <script src="script.js"></script>
+</body>
+</html>

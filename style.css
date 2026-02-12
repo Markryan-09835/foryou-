@@ -1,0 +1,277 @@
+/* Global styles for the page */
+body {
+    font-family: 'Arial', sans-serif; /* Clean, readable font */
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4); /* Soft pastel pink to red gradient */
+    color: #8B0000; /* Deep red for text */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    animation: fadeIn 2s ease-in; /* Smooth fade-in on page load */
+}
+
+/* Fade-in animation for the entire page */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Landing section styling */
+.landing {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 50px;
+}
+
+/* Title styling */
+.title {
+    font-size: 3rem; /* Big and prominent */
+    font-weight: bold;
+    color: #FF1493; /* Bright red for romance */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    margin-bottom: 20px;
+}
+
+/* Cat container and SVG styling */
+.cat-container {
+    position: relative;
+    margin: 30px 0;
+}
+
+.cat {
+    width: 150px;
+    height: 150px;
+    animation: float 3s ease-in-out infinite; /* Gentle floating motion */
+}
+
+/* Floating animation for the cat */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Blinking eye animation */
+.blink {
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0; }
+}
+
+/* Floating heart near the cat */
+.floating-heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 2rem;
+    animation: heartFloat 4s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Letter section styling */
+.letter-section {
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white for a soft glow */
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.5); /* Soft pink glow effect */
+    margin: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Envelope styling (closed initially) */
+.envelope {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 0 auto 20px;
+    background: #FFE4E1; /* Light pink */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 1s ease; /* Smooth opening animation */
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #FFB6C1;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #FFE4E1;
+    border-radius: 0 0 10px 10px;
+}
+
+.seal {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+/* Opened envelope state (applied via JS) */
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open {
+    transform: scale(1.1);
+}
+
+/* Open button styling */
+.open-button {
+    background: linear-gradient(45deg, #FF69B4, #FFB6C1);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s; /* Smooth hover effect */
+}
+
+.open-button:hover {
+    transform: scale(1.05); /* Slight grow on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Love letter styling (initially hidden) */
+.letter {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease; /* Smooth slide and fade */
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.8); /* Glowing effect */
+}
+
+.letter-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    padding: 20px;
+    background: rgba(255, 218, 221, 0.5); /* Light pink background */
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(255, 182, 193, 0.3); /* Inner glow */
+}
+
+/* Love button styling (appears after letter) */
+.love-button {
+    background: linear-gradient(45deg, #FF69B4, #FFB6C1);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s; /* Smooth hover effect */
+    margin-top: 20px;
+}
+
+.love-button:hover {
+    transform: scale(1.05); /* Slight grow on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Petals container for falling animation (background) */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allow clicks through */
+    z-index: -1; /* Behind content */
+}
+
+/* Individual petal styling */
+.petal {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: fall 10s linear infinite; /* Continuous falling */
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Hearts container for floating hearts on interactions */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10; /* Above other elements */
+}
+
+/* Individual heart styling for click animation */
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: heartFall 5s linear forwards; /* Fall and disappear */
+}
+
+@keyframes heartFall {
+    0% { transform: translateY(-100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem; /* Smaller on mobile */
+    }
+    .cat {
+        width: 100px;
+        height: 100px;
+    }
+    .envelope {
+        width: 150px;
+        height: 120px;
+    }
+    .letter-text {
+        font-size: 1rem;
+    }
+    .open-button, .love-button {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    .letter-section {
+        margin: 10px;
+        padding: 15px;
+    }
+}
